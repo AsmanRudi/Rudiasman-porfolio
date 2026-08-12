@@ -7,6 +7,7 @@ import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 import styles from './HeroSection.module.css';
 import { Button } from '../ui/Button';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export function HeroSection() {
   return (
@@ -18,10 +19,39 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className={styles.badge}>
+          <motion.div 
+            className={styles.profileInlineContainer}
+            initial={{ opacity: 0, scale: 0.5, y: -20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ 
+              type: "spring",
+              stiffness: 260,
+              damping: 20,
+              duration: 0.8 
+            }}
+          >
+            <div className={styles.profileImageWrapper}>
+              <Image 
+                src="/images/profile.jpeg" 
+                alt="Rudi Asman Salim" 
+                width={120} 
+                height={120} 
+                className={styles.profileImageInline}
+                priority
+              />
+            </div>
+            <div className={styles.profileDecorativeRing}></div>
+          </motion.div>
+
+          <motion.div 
+            className={styles.badge}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             <span className={styles.badgeDot}></span>
             Open to Remote Opportunities
-          </div>
+          </motion.div>
 
           <h1 className={styles.title}>
             Hi, I'm Rudi Asman Salim.<br />
