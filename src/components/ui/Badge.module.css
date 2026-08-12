@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.primary {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--theme-primary);
+}
+
+.accent {
+  background-color: rgba(251, 146, 60, 0.1);
+  color: var(--accent-orange-main);
+}
+
+.outline {
+  background-color: transparent;
+  border: 1px solid var(--text-dark-3);
+  color: var(--text-dark-2);
+}

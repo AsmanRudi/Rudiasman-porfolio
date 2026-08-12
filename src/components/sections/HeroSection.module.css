@@ -1,0 +1,209 @@
+.hero {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  padding: 4rem 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  z-index: 10;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--theme-primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  font-size: 0.875rem;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--text-dark-1);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.title span {
+  color: var(--theme-primary);
+}
+
+.description {
+  font-size: 1.25rem;
+  color: var(--text-dark-2);
+  line-height: 1.6;
+  max-width: 540px;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.socialLink {
+  color: var(--text-dark-3);
+  transition: color 0.2s ease;
+}
+
+.socialLink:hover {
+  color: var(--theme-primary);
+}
+
+.visual {
+  position: relative;
+  height: 500px;
+  width: 100%;
+  z-index: 1;
+}
+
+/* Abstract UI Elements */
+.abstractNode1 {
+  position: absolute;
+  top: 10%;
+  right: 20%;
+  width: 120px;
+  height: 120px;
+  background: var(--theme-primary);
+  filter: blur(40px);
+  border-radius: 50%;
+  opacity: 0.1;
+  transform: rotate(45deg);
+  animation: float 6s ease-in-out infinite;
+}
+
+.abstractNode2 {
+  position: absolute;
+  bottom: 20%;
+  left: 10%;
+  width: 80px;
+  height: 80px;
+  background: var(--accent-orange-main);
+  border-radius: 50%;
+  opacity: 0.1;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+.glassCard {
+  position: absolute;
+  background: var(--bg-white);
+  border: 1px solid var(--text-dark-3);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  min-width: 220px;
+  animation: float 5s ease-in-out infinite;
+}
+
+.card1 {
+  top: 15%;
+  right: 10%;
+  animation-delay: 0s;
+}
+
+.card2 {
+  bottom: 25%;
+  left: 0%;
+  animation-delay: 1.5s;
+}
+
+.card3 {
+  top: 40%;
+  left: 10%;
+  animation-delay: 2.5s;
+}
+
+.card4 {
+  bottom: 15%;
+  right: 5%;
+  animation-delay: 0.5s;
+}
+
+.codeLine {
+  height: 8px;
+  background: var(--bg-light-gray-2);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.emerald {
+  background: var(--theme-primary);
+  width: 60%;
+}
+
+.orange {
+  background: var(--accent-orange-main);
+  width: 80%;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+@media (max-width: 1024px) {
+  .title {
+    font-size: 3rem;
+  }
+  .container {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .content {
+    align-items: center;
+  }
+  .description {
+    text-align: center;
+  }
+  .actions {
+    justify-content: center;
+  }
+  .visual {
+    height: 350px;
+    margin-top: 2rem;
+  }
+  .glassCard {
+    right: 15%;
+  }
+  .glassCard2 {
+    right: 35%;
+  }
+}

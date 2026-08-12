@@ -1,0 +1,51 @@
+.githubSection {
+  background: var(--bg-dark);
+  color: var(--bg-white);
+  padding: 6rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--bg-white);
+}
+
+.description {
+  font-size: 1.125rem;
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.githubIconBg {
+  position: absolute;
+  right: -5%;
+  bottom: -20%;
+  opacity: 0.1;
+  color: var(--bg-white);
+  transform: rotate(-15deg);
+}
+
+.buttonOverride {
+  background-color: var(--bg-white) !important;
+  color: var(--theme-primary) !important;
+  font-weight: 700 !important;
+}
+
+.buttonOverride:hover {
+  background-color: var(--bg-light-gray-1) !important;
+  transform: translateY(-2px);
+}
