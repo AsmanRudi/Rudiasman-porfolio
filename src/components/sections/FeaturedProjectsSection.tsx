@@ -15,7 +15,7 @@ export function FeaturedProjectsSection({ english = false }: { english?: boolean
     <section id="projects" className="section">
       <div className="container">
         <p className="eyebrow">{english ? 'Selected work' : 'Pilihan proyek'}</p>
-        <div className="section-heading"><h2 className="section-title">{english ? 'From requirements to interfaces.' : 'Dari kebutuhan ke antarmuka.'}</h2><p>{english ? 'Websites, business applications, and AI projects I have worked on. Explore the implementation and project scope.' : 'Website, aplikasi bisnis, dan eksperimen AI yang saya kerjakan. Lihat implementasi serta batas lingkupnya.'}</p></div>
+        <div className="section-heading"><h2 className="section-title">{english ? 'From requirements to interfaces.' : 'Dari kebutuhan ke antarmuka.'}</h2></div>
         <div className="project-grid">
           {caseStudies.map((source, index) => { const project = english ? { ...source, ...caseStudiesEn[index] } : source; return (
             <article key={project.slug} className="work-card">
