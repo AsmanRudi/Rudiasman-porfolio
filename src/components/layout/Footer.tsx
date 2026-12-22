@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -16,6 +17,8 @@ export function Footer() {
         </div>
         
         <div className={styles.links}>
+          <Link href="/#services" className={styles.link}>Layanan</Link>
+          <Link href="/for-recruiters" className={styles.link}>For recruiters</Link>
           <a href="https://github.com/AsmanRudi" target="_blank" rel="noopener noreferrer" className={styles.link}>
             GitHub
           </a>
@@ -28,7 +31,7 @@ export function Footer() {
         </div>
 
         <div className={styles.copyright}>
-          &copy; {displayYear} Rudi Asman Salim. All rights reserved.
+          &copy; {displayYear} Rudi Asman Salim. Seluruh hak cipta dilindungi.
         </div>
       </div>
     </footer>

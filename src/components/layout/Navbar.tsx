@@ -4,16 +4,15 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import styles from './Navbar.module.css';
-import { Button } from '../ui/Button';
+import { whatsappUrl } from '@/data/site';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Architecture', href: '#architecture' },
-  { name: 'AI Workflow', href: '#workflow' },
+  { name: 'Beranda', href: '/#home' },
+  { name: 'Proyek', href: '/#projects' },
+  { name: 'Layanan', href: '/#services' },
+  { name: 'Tentang', href: '/#about' },
+  { name: 'For recruiters', href: '/for-recruiters' },
 ];
 
 export function Navbar() {
@@ -31,7 +30,7 @@ export function Navbar() {
   return (
     <header className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
-        <Link href="#home" className={styles.logo}>
+        <Link href="/#home" className={styles.logo}>
           Rudi<span>.</span>
         </Link>
 
@@ -42,16 +41,16 @@ export function Navbar() {
               {link.name}
             </Link>
           ))}
-          <Link href="#contact">
-            <Button variant="primary">Let's Work Together</Button>
-          </Link>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="action-primary">Diskusi proyek</a>
         </nav>
 
         {/* Mobile Menu Toggle */}
         <button 
           className={styles.mobileMenuBtn}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? "Tutup menu" : "Buka menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -64,6 +63,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
+            id="mobile-navigation"
             className={styles.mobileNav}
           >
             {navLinks.map((link) => (
@@ -76,9 +76,7 @@ export function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <Link href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
-              <Button variant="primary" style={{ width: '100%' }}>Let's Work Together</Button>
-            </Link>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="action-primary" onClick={() => setIsMobileMenuOpen(false)}>Diskusi proyek</a>
           </motion.nav>
         )}
       </AnimatePresence>

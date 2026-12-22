@@ -159,7 +159,7 @@
 
 .otherProjectsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 2rem;
 }
 
@@ -199,3 +199,5 @@
     gap: 3rem;
   }
 }
+
+.liveLink { display: flex; align-items: center; gap: .5rem; margin-top: auto; color: var(--theme-primary); font-weight: 600; }

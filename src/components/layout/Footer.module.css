@@ -55,3 +55,6 @@
   font-size: 0.875rem;
   margin-top: 2rem;
 }
+
+.links { flex-wrap: wrap; justify-content: center; }
+.link { display: inline-flex; align-items: center; min-height: 44px; }

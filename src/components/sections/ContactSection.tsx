@@ -18,7 +18,7 @@ export function ContactSection() {
       >
         <h2 className={styles.title}>Have a project in mind?</h2>
         <p className={styles.description}>
-          I'm open to remote opportunities, freelance projects, and collaborations involving AI, automation, and full-stack development.
+          I&apos;m open to remote opportunities, freelance projects, and collaborations involving AI, automation, and full-stack development.
         </p>
 
         <div className={styles.contactInfo}>
@@ -37,7 +37,7 @@ export function ContactSection() {
         </div>
 
         <a href="mailto:rudydanjer@gmail.com">
-          <Button variant="primary">Let's Work Together</Button>
+          <Button variant="primary">Let&apos;s Work Together</Button>
         </a>
       </motion.div>
     </section>

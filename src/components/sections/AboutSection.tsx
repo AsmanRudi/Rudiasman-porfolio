@@ -68,7 +68,7 @@ export function AboutSection() {
             I am a Full-Stack Developer specializing in building modern web applications enhanced with Artificial Intelligence. My focus lies in designing end-to-end solutions, from responsive user interfaces to robust backend architectures and seamless database integrations.
           </p>
           <p className={styles.text}>
-            I have extensive experience developing AI-powered applications, business management systems, and automated workflows. By integrating REST APIs and cutting-edge LLMs, I deliver practical applications that solve real-world business challenges.
+            My projects include AI-powered applications, business management systems, and automated workflows. By integrating REST APIs and cutting-edge LLMs, I deliver practical applications that solve real-world business challenges.
           </p>
         </motion.div>
 

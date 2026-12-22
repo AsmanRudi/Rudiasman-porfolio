@@ -33,6 +33,10 @@
   pointer-events: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none; }
+}
+
 .orb1 {
   width: 500px;
   height: 500px;
