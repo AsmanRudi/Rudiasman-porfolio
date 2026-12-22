@@ -5,11 +5,12 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import React from "react";
 import { ScrollAnimations } from "@/components/ui/ScrollAnimations";
-import { pageMetadata, siteUrl, whatsappUrl } from "@/data/site";
-import { FaWhatsapp } from "react-icons/fa";
+import { pageMetadata, siteUrl } from "@/data/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackgroundEffects } from "@/components/ui/BackgroundEffects";
+import { DocumentLanguage } from "@/components/layout/DocumentLanguage";
+import { AccessibilityLinks } from "@/components/layout/AccessibilityLinks";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -33,7 +34,8 @@ export default function RootLayout({
   return (
     <html lang="id" data-scroll-behavior="smooth" className={inter.variable}>
       <body style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-        <a href="#main-content" className="skip-link">Lewati ke konten</a>
+        <DocumentLanguage />
+        <AccessibilityLinks />
         <BackgroundEffects />
         <Navbar />
         <main id="main-content" tabIndex={-1} style={{ paddingTop: '80px', minHeight: 'calc(100vh - 200px)' }}>
@@ -41,16 +43,6 @@ export default function RootLayout({
           <ScrollAnimations />
         </main>
         <Footer />
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="floating-whatsapp"
-          aria-label="Chat WhatsApp dengan Rudi Asman Salim"
-          title="Diskusi proyek via WhatsApp"
-        >
-          <FaWhatsapp size={30} aria-hidden="true" />
-        </a>
         <SpeedInsights />
       </body>
     </html>

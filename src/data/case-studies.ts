@@ -7,7 +7,7 @@ export const caseStudies = [
     problem: 'Pengguna membutuhkan jalur yang jelas untuk menemukan layanan servis perangkat, melihat informasi layanan, dan menjelajahi marketplace.',
     contribution: 'Pengembangan antarmuka web, integrasi API, serta alur pengguna untuk aplikasi marketplace dan layanan servis.',
     solution: 'Memisahkan navigasi layanan dan marketplace, menyediakan halaman akun, serta menghubungkan antarmuka dengan backend aplikasi.',
-    result: 'Versi web sudah tersedia melalui deployment Vercel. Screenshot menampilkan implementasi antarmuka, bukan bukti jumlah pelanggan atau hasil bisnis.',
+    result: 'Versi web tersedia untuk dicoba. Screenshot mendokumentasikan antarmuka yang dibuat, bukan bukti jumlah pelanggan atau hasil bisnis.',
     status: 'Demo web tersedia. Sebagian integrasi memakai simulasi dan fitur AI memakai mode demo; kesiapan operasional perlu diverifikasi terpisah.',
   },
   {

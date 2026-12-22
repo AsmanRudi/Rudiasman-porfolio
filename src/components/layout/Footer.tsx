@@ -1,9 +1,13 @@
+"use client";
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import styles from './Footer.module.css';
 
 export function Footer() {
+  const pathname = usePathname();
+  const english = pathname === '/en' || pathname.startsWith('/en/');
   const currentYear = new Date().getFullYear();
   // Based on user prompt, copyright year is 2026.
   const displayYear = currentYear >= 2026 ? currentYear : 2026;
@@ -17,8 +21,8 @@ export function Footer() {
         </div>
         
         <div className={styles.links}>
-          <Link href="/#services" className={styles.link}>Layanan</Link>
-          <Link href="/for-recruiters" className={styles.link}>For recruiters</Link>
+          <Link href={english ? '/en#services' : '/#services'} className={styles.link}>{english ? 'Services' : 'Layanan'}</Link>
+          <Link href={english ? '/en/for-recruiters' : '/for-recruiters'} className={styles.link}>{english ? 'For recruiters' : 'Untuk recruiter'}</Link>
           <a href="https://github.com/AsmanRudi" target="_blank" rel="noopener noreferrer" className={styles.link}>
             GitHub
           </a>
@@ -31,7 +35,7 @@ export function Footer() {
         </div>
 
         <div className={styles.copyright}>
-          &copy; {displayYear} Rudi Asman Salim. Seluruh hak cipta dilindungi.
+          &copy; {displayYear} Rudi Asman Salim. {english ? 'All rights reserved.' : 'Seluruh hak cipta dilindungi.'}
         </div>
       </div>
     </footer>

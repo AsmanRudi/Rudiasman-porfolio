@@ -35,7 +35,7 @@ export const featuredProjects = [
 ];
 
 
-export const deployedProjects: {
+export const liveProjects: {
   title: string;
   url: string;
   description: string;

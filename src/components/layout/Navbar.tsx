@@ -5,17 +5,26 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import styles from './Navbar.module.css';
 import { whatsappUrl } from '@/data/site';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 
 const navLinks = [
   { name: 'Beranda', href: '/#home' },
   { name: 'Proyek', href: '/#projects' },
   { name: 'Layanan', href: '/#services' },
   { name: 'Tentang', href: '/#about' },
-  { name: 'For recruiters', href: '/for-recruiters' },
+  { name: 'Untuk recruiter', href: '/for-recruiters' },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
+  const english = pathname === '/en' || pathname.startsWith('/en/');
+  const localizedLinks = navLinks.map((link, index) => ({
+    ...link,
+    name: english ? ['Home', 'Projects', 'Services', 'About', 'For recruiters'][index] : link.name,
+    href: english ? (index === 0 ? '/en#home' : index === 4 ? '/en/for-recruiters' : `/en#${['home', 'projects', 'services', 'about'][index]}`) : link.href,
+  }));
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -30,25 +39,26 @@ export function Navbar() {
   return (
     <header className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
-        <Link href="/#home" className={styles.logo}>
+        <Link href={english ? '/en#home' : '/#home'} className={styles.logo}>
           Rudi<span>.</span>
         </Link>
 
         {/* Desktop Nav */}
         <nav className={styles.desktopNav}>
-          {navLinks.map((link) => (
+          {localizedLinks.map((link) => (
             <Link key={link.name} href={link.href} className={styles.navLink}>
               {link.name}
             </Link>
           ))}
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="action-primary">Diskusi proyek</a>
+          <LanguageSwitcher />
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="action-primary">{english ? 'Discuss a project' : 'Diskusi proyek'}</a>
         </nav>
 
         {/* Mobile Menu Toggle */}
-        <button 
+          <button
           className={styles.mobileMenuBtn}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label={isMobileMenuOpen ? "Tutup menu" : "Buka menu"}
+          aria-label={isMobileMenuOpen ? (english ? 'Close menu' : 'Tutup menu') : (english ? 'Open menu' : 'Buka menu')}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-navigation"
         >
@@ -66,7 +76,7 @@ export function Navbar() {
             id="mobile-navigation"
             className={styles.mobileNav}
           >
-            {navLinks.map((link) => (
+            {localizedLinks.map((link) => (
               <Link 
                 key={link.name} 
                 href={link.href} 
@@ -76,7 +86,8 @@ export function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="action-primary" onClick={() => setIsMobileMenuOpen(false)}>Diskusi proyek</a>
+            <LanguageSwitcher />
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="action-primary" onClick={() => setIsMobileMenuOpen(false)}>{english ? 'Discuss a project' : 'Diskusi proyek'}</a>
           </motion.nav>
         )}
       </AnimatePresence>
