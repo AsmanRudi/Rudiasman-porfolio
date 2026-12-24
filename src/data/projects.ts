@@ -1,5 +1,14 @@
 export const featuredProjects = [
   {
+    id: 'pulseai',
+    title: 'PulseAI',
+    category: 'AI Website Builder',
+    description: 'AI landing page builder with product catalogs and WhatsApp ordering.',
+    github: 'https://github.com/fsl-karimullah/pulseai',
+    url: 'https://pulseai.biz.id/',
+    images: [{ src: '/images/pulseai/og.png', alt: 'PulseAI project logo' }],
+  },
+  {
     id: 'ai-tube-pro',
     title: 'AI-Tube-Pro',
     category: 'AI SaaS / AI Automation',
