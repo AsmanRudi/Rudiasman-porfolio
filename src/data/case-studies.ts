@@ -1,5 +1,16 @@
 export const caseStudies = [
   {
+    slug: 'pulseai', title: 'PulseAI', category: 'AI / Website builder',
+    description: 'Platform untuk membuat landing page bisnis dengan AI, katalog produk, dan tombol pesanan WhatsApp.',
+    image: '/images/pulseai/og.png', imageAlt: 'Logo PulseAI',
+    url: 'https://pulseai.biz.id/', github: 'https://github.com/fsl-karimullah/pulseai', tech: [],
+    problem: 'Pelaku usaha membutuhkan halaman jualan yang mudah dibagikan dan jalur pemesanan melalui WhatsApp.',
+    contribution: 'PulseAI ditampilkan sebagai proyek website. Rincian kontribusi teknis belum dicantumkan di portofolio ini.',
+    solution: 'Pengguna dapat menulis prompt untuk membuat halaman, menambahkan foto dan logo, merevisi lewat chat, serta mengarahkan pesanan ke WhatsApp.',
+    result: 'Website publik PulseAI dapat dibuka untuk melihat penjelasan fitur dan alur penggunaan.',
+    status: 'Website publik dan tautan repositori tersedia untuk ditinjau.',
+  },
+  {
     slug: 'mejaservis', title: 'MejaServis', category: 'Aplikasi web / marketplace',
     description: 'Antarmuka layanan servis perangkat dan marketplace dalam satu aplikasi web.',
     image: '/images/mejaservis/beranda.png', imageAlt: 'Halaman beranda MejaServis dengan navigasi layanan dan marketplace',

@@ -17,12 +17,14 @@ export function FeaturedProjectsSection({ english = false }: { english?: boolean
         <p className="eyebrow">{english ? 'Selected work' : 'Pilihan proyek'}</p>
         <div className="section-heading"><h2 className="section-title">{english ? 'From requirements to interfaces.' : 'Dari kebutuhan ke antarmuka.'}</h2></div>
         <div className="project-grid">
-          {caseStudies.map((source, index) => { const project = english ? { ...source, ...caseStudiesEn[index] } : source; return (
+          {caseStudies.map((source, index) => { const project = english ? { ...source, ...caseStudiesEn[index] } : source;
+            const projectUrl = project.slug === 'pulseai' && 'url' in project ? project.url : undefined;
+            const repoUrl = project.slug === 'pulseai' && 'github' in project ? project.github : undefined;
+            const image = <Image src={project.image} alt={english ? `${project.title} ${project.slug === 'pulseai' ? 'logo' : 'project interface'}` : project.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" />;
+            return (
             <article key={project.slug} className="work-card">
-              <Link href={`${english ? '/en' : ''}/proyek/${project.slug}`} className="work-image" aria-label={`${english ? 'Read case study' : 'Baca studi kasus'} ${project.title}`}>
-                <Image src={project.image} alt={english ? `${project.title} project interface` : project.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" />
-              </Link>
-              <div className="work-body"><p className="eyebrow">{project.category}</p><h3>{project.title}</h3><p>{project.description}</p><Link href={`${english ? '/en' : ''}/proyek/${project.slug}`} className="text-link">{english ? 'Read case study' : 'Baca studi kasus'} <ArrowUpRight size={17} aria-hidden="true" /></Link></div>
+              {projectUrl ? <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="work-image" aria-label={`${english ? 'Visit website' : 'Kunjungi website'} ${project.title}`}>{image}</a> : <Link href={`${english ? '/en' : ''}/proyek/${project.slug}`} className="work-image" aria-label={`${english ? 'Read case study' : 'Baca studi kasus'} ${project.title}`}>{image}</Link>}
+              <div className="work-body"><p className="eyebrow">{project.category}</p><h3>{project.title}</h3><p>{project.description}</p>{projectUrl && <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="text-link">{english ? 'Visit website' : 'Kunjungi website'} <ArrowUpRight size={17} aria-hidden="true" /></a>}{repoUrl && <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="text-link">GitHub <ArrowUpRight size={17} aria-hidden="true" /></a>}<Link href={`${english ? '/en' : ''}/proyek/${project.slug}`} className="text-link">{english ? 'Read case study' : 'Baca studi kasus'} <ArrowUpRight size={17} aria-hidden="true" /></Link></div>
             </article>
           ); })}
         </div>
